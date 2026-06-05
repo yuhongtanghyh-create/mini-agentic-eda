@@ -1,0 +1,23 @@
+# simulation artifacts
+*.vcd
+sim
+sim_*
+a.out
+
+# yosys artifacts
+*.json
+*.blif
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# results / logs (we'll commit curated reports separately)
+results/raw/
+
+# editor
+.vscode/
+.idea/
+*.swp
