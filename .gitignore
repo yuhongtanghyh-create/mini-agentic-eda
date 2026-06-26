@@ -22,6 +22,9 @@ results/raw/
 !results/batches/*.json
 !configs/*.json
 
+# local toolchains
+tools/
+
 # editor
 .vscode/
 .idea/

@@ -91,6 +91,39 @@ export ANTHROPIC_API_KEY="sk-ant-..."
 
 The default model is `claude-opus-4-8`. Override it with either `ANTHROPIC_MODEL` or `--model`.
 
+### Windows Toolchain Setup
+
+The recommended Windows setup is the YosysHQ OSS CAD Suite, which includes `yosys`, `iverilog`, `vvp`, and `gtkwave`.
+
+This local checkout was verified with:
+
+- OSS CAD Suite release: `2026-06-26`
+- Yosys: `0.66+154`
+- Icarus Verilog: `14.0`
+- Python: `3.13.14`
+- Anthropic SDK: `0.112.0`
+
+Download the Windows x64 package from the OSS CAD Suite release page, then extract it under:
+
+```text
+tools/oss-cad-suite/oss-cad-suite/
+```
+
+`tools/` is ignored by git because the toolchain is large and machine-local.
+
+After extraction, run commands through the helper wrapper:
+
+```bat
+scripts\with_oss_cad.cmd python scripts\run_sim.py examples\counter
+scripts\with_oss_cad.cmd python scripts\run_synth.py examples\counter
+```
+
+Or set PATH manually for the current terminal:
+
+```bat
+set PATH=%CD%\tools\oss-cad-suite\oss-cad-suite\bin;%CD%\tools\oss-cad-suite\oss-cad-suite\lib;%PATH%
+```
+
 ## Quick Run
 
 Run an existing example through simulation and synthesis:
@@ -135,6 +168,20 @@ python3 scripts/run_batch.py \
   --label final_mvp \
   --force
 ```
+
+## Local Smoke Test Results
+
+The current Windows checkout passes these local smoke tests after enabling OSS CAD Suite:
+
+| Example | Simulation | Synthesis | Cells | Wires |
+|---|---:|---:|---:|---:|
+| `counter` | pass | pass | 10 | 7 |
+| `short_mux4` | pass | pass | 3 | 5 |
+| `short_simple_fifo` | pass | pass | 132 | 89 |
+| `short_pulse_synchronizer` | pass | pass | 7 | 12 |
+| `next_onehot_fsm` | pass | pass | 12 | 12 |
+
+`scripts/test_claude.py` requires a real `ANTHROPIC_API_KEY` and makes a network request to Anthropic, so run it manually only after confirming the key is set.
 
 ## Notes and Limits
 

@@ -29,7 +29,7 @@ _TOP_RE = re.compile(r"^\s*module\s+([A-Za-z_]\w*)", re.MULTILINE)
 
 
 def _extract_top(rtl_path: Path) -> str:
-    src = rtl_path.read_text()
+    src = rtl_path.read_text(encoding="utf-8")
     m = _TOP_RE.search(src)
     if not m:
         raise ValueError(f"no `module` declaration found in {rtl_path}")
@@ -38,8 +38,8 @@ def _extract_top(rtl_path: Path) -> str:
 
 # Yosys stat 输出里会包含 Number of cells / Number of wires。
 # 这些是最粗粒度的综合规模指标，可用于 batch 报告统计。
-_CELLS_RE = re.compile(r"Number of cells:\s+(\d+)")
-_WIRES_RE = re.compile(r"Number of wires:\s+(\d+)")
+_CELLS_RE = re.compile(r"(?:Number of cells:\s+|^\s*)(\d+)\s+cells\b", re.MULTILINE)
+_WIRES_RE = re.compile(r"(?:Number of wires:\s+|^\s*)(\d+)\s+wires\b", re.MULTILINE)
 
 
 def _extract_stats(stdout: str) -> dict:
