@@ -1,0 +1,47 @@
+{
+  "module_name": "next_onehot_fsm",
+  "spec": "Generate a one-hot encoded three-state FSM module with inputs clk, rst_n, start, done and output reg [2:0] state. State bits are IDLE=3'b001, BUSY=3'b010, DONE=3'b100. On active-low reset, state should be IDLE. From IDLE, go to BUSY when start is 1, otherwise stay IDLE. From BUSY, go to DONE when done is 1, otherwise stay BUSY. From DONE, return to IDLE on the next clock.",
+  "model": "claude-opus-4-8",
+  "max_repairs": 1,
+  "failure_injection": "none",
+  "output_dir": "examples/next_onehot_fsm",
+  "started_at": "2026-06-07T03:55:23Z",
+  "completed_at": "2026-06-07T03:55:51Z",
+  "status": "passed",
+  "attempts": [
+    {
+      "attempt": 1,
+      "started_at": "2026-06-07T03:55:23Z",
+      "usage": {
+        "input_tokens": 476,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "output_tokens": 1390
+      },
+      "parse_error": null,
+      "injected_failure": null,
+      "files": {
+        "rtl": "examples/next_onehot_fsm/next_onehot_fsm.v",
+        "testbench": "examples/next_onehot_fsm/tb_next_onehot_fsm.v"
+      },
+      "simulation": {
+        "passed": true,
+        "stage": "run",
+        "compile_ok": true,
+        "run_ok": true,
+        "rtl": "next_onehot_fsm.v",
+        "tb": "tb_next_onehot_fsm.v",
+        "error_summary": ""
+      },
+      "synthesis": {
+        "passed": true,
+        "top": "next_onehot_fsm",
+        "rtl": "next_onehot_fsm.v",
+        "cells": 12,
+        "wires": 12,
+        "error_summary": ""
+      }
+    }
+  ],
+  "attempts_used": 1
+}

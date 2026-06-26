@@ -1,0 +1,47 @@
+{
+  "module_name": "sonnet_pulse_synchronizer",
+  "spec": "Generate a pulse synchronizer module that transfers a one-cycle pulse from src_clk to dst_clk. Inputs are src_clk, src_rst_n, src_pulse, dst_clk, dst_rst_n. Output is dst_pulse. Use a toggle in the source clock domain and a two-flop synchronizer plus edge detect in the destination clock domain. dst_pulse should be high for one dst_clk cycle after the synchronized toggle changes. Resets are active-low.",
+  "model": "claude-sonnet-4-6",
+  "max_repairs": 2,
+  "failure_injection": "none",
+  "output_dir": "examples/sonnet_pulse_synchronizer",
+  "started_at": "2026-06-07T07:49:37Z",
+  "completed_at": "2026-06-07T07:53:12Z",
+  "status": "passed",
+  "attempts": [
+    {
+      "attempt": 1,
+      "started_at": "2026-06-07T07:49:37Z",
+      "usage": {
+        "input_tokens": 750,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "output_tokens": 11254
+      },
+      "parse_error": null,
+      "injected_failure": null,
+      "files": {
+        "rtl": "examples/sonnet_pulse_synchronizer/sonnet_pulse_synchronizer.v",
+        "testbench": "examples/sonnet_pulse_synchronizer/tb_sonnet_pulse_synchronizer.v"
+      },
+      "simulation": {
+        "passed": true,
+        "stage": "run",
+        "compile_ok": true,
+        "run_ok": true,
+        "rtl": "sonnet_pulse_synchronizer.v",
+        "tb": "tb_sonnet_pulse_synchronizer.v",
+        "error_summary": ""
+      },
+      "synthesis": {
+        "passed": true,
+        "top": "sonnet_pulse_synchronizer",
+        "rtl": "sonnet_pulse_synchronizer.v",
+        "cells": 6,
+        "wires": 11,
+        "error_summary": ""
+      }
+    }
+  ],
+  "attempts_used": 1
+}

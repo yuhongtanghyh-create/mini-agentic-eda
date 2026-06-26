@@ -1,0 +1,47 @@
+{
+  "module_name": "next_priority_encoder4",
+  "spec": "Generate a purely combinational 4-input priority encoder module with input [3:0] req, output reg [1:0] idx, and output reg valid. req[3] has highest priority and req[0] has lowest priority. If any request bit is 1, valid should be 1 and idx should identify the highest-priority set bit. If req is 0, valid should be 0 and idx should be 0.",
+  "model": "claude-opus-4-8",
+  "max_repairs": 1,
+  "failure_injection": "none",
+  "output_dir": "examples/next_priority_encoder4",
+  "started_at": "2026-06-07T03:51:44Z",
+  "completed_at": "2026-06-07T03:52:06Z",
+  "status": "passed",
+  "attempts": [
+    {
+      "attempt": 1,
+      "started_at": "2026-06-07T03:51:44Z",
+      "usage": {
+        "input_tokens": 455,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "output_tokens": 1050
+      },
+      "parse_error": null,
+      "injected_failure": null,
+      "files": {
+        "rtl": "examples/next_priority_encoder4/next_priority_encoder4.v",
+        "testbench": "examples/next_priority_encoder4/tb_next_priority_encoder4.v"
+      },
+      "simulation": {
+        "passed": true,
+        "stage": "run",
+        "compile_ok": true,
+        "run_ok": true,
+        "rtl": "next_priority_encoder4.v",
+        "tb": "tb_next_priority_encoder4.v",
+        "error_summary": ""
+      },
+      "synthesis": {
+        "passed": true,
+        "top": "next_priority_encoder4",
+        "rtl": "next_priority_encoder4.v",
+        "cells": 6,
+        "wires": 6,
+        "error_summary": ""
+      }
+    }
+  ],
+  "attempts_used": 1
+}

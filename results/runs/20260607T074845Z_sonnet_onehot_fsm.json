@@ -1,0 +1,47 @@
+{
+  "module_name": "sonnet_onehot_fsm",
+  "spec": "Generate a one-hot encoded three-state FSM module with inputs clk, rst_n, start, done and output reg [2:0] state. State bits are IDLE=3'b001, BUSY=3'b010, DONE=3'b100. On active-low reset, state should be IDLE. From IDLE, go to BUSY when start is 1, otherwise stay IDLE. From BUSY, go to DONE when done is 1, otherwise stay BUSY. From DONE, return to IDLE on the next clock.",
+  "model": "claude-sonnet-4-6",
+  "max_repairs": 1,
+  "failure_injection": "none",
+  "output_dir": "examples/sonnet_onehot_fsm",
+  "started_at": "2026-06-07T07:48:45Z",
+  "completed_at": "2026-06-07T07:49:37Z",
+  "status": "passed",
+  "attempts": [
+    {
+      "attempt": 1,
+      "started_at": "2026-06-07T07:48:45Z",
+      "usage": {
+        "input_tokens": 769,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "output_tokens": 2734
+      },
+      "parse_error": null,
+      "injected_failure": null,
+      "files": {
+        "rtl": "examples/sonnet_onehot_fsm/sonnet_onehot_fsm.v",
+        "testbench": "examples/sonnet_onehot_fsm/tb_sonnet_onehot_fsm.v"
+      },
+      "simulation": {
+        "passed": true,
+        "stage": "run",
+        "compile_ok": true,
+        "run_ok": true,
+        "rtl": "sonnet_onehot_fsm.v",
+        "tb": "tb_sonnet_onehot_fsm.v",
+        "error_summary": ""
+      },
+      "synthesis": {
+        "passed": true,
+        "top": "sonnet_onehot_fsm",
+        "rtl": "sonnet_onehot_fsm.v",
+        "cells": 12,
+        "wires": 12,
+        "error_summary": ""
+      }
+    }
+  ],
+  "attempts_used": 1
+}

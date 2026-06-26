@@ -1,0 +1,47 @@
+{
+  "module_name": "sonnet_simple_fifo",
+  "spec": "Generate a small single-clock 4-entry FIFO module with 8-bit data. Inputs are clk, rst_n, wr_en, rd_en, and input [7:0] din. Outputs are reg [7:0] dout, full, and empty. On active-low reset the FIFO should be empty, not full, and dout should be 0. A write occurs on a rising clock edge when wr_en is 1 and full is 0. A read occurs on a rising clock edge when rd_en is 1 and empty is 0; dout should update to the oldest stored byte. If a valid read and valid write happen in the same cycle, both should occur and occupancy should stay the same.",
+  "model": "claude-sonnet-4-6",
+  "max_repairs": 2,
+  "failure_injection": "none",
+  "output_dir": "examples/sonnet_simple_fifo",
+  "started_at": "2026-06-07T07:46:07Z",
+  "completed_at": "2026-06-07T07:48:44Z",
+  "status": "passed",
+  "attempts": [
+    {
+      "attempt": 1,
+      "started_at": "2026-06-07T07:46:07Z",
+      "usage": {
+        "input_tokens": 800,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "output_tokens": 8583
+      },
+      "parse_error": null,
+      "injected_failure": null,
+      "files": {
+        "rtl": "examples/sonnet_simple_fifo/sonnet_simple_fifo.v",
+        "testbench": "examples/sonnet_simple_fifo/tb_sonnet_simple_fifo.v"
+      },
+      "simulation": {
+        "passed": true,
+        "stage": "run",
+        "compile_ok": true,
+        "run_ok": true,
+        "rtl": "sonnet_simple_fifo.v",
+        "tb": "tb_sonnet_simple_fifo.v",
+        "error_summary": ""
+      },
+      "synthesis": {
+        "passed": true,
+        "top": "sonnet_simple_fifo",
+        "rtl": "sonnet_simple_fifo.v",
+        "cells": 190,
+        "wires": 117,
+        "error_summary": ""
+      }
+    }
+  ],
+  "attempts_used": 1
+}

@@ -1,0 +1,119 @@
+{
+  "label": "repair_pressure_one_repair_sonnet",
+  "model": "claude-sonnet-4-6",
+  "started_at": "2026-06-07T09:48:50Z",
+  "completed_at": "2026-06-07T09:55:06Z",
+  "tasks": [
+    {
+      "name": "repair1_mux4",
+      "spec": "Generate a purely combinational 4-to-1 mux module with inputs [3:0] d, input [1:0] sel, and output y. y should equal d[sel].",
+      "max_repairs": 1,
+      "inject_failure": "corrupt_module_name"
+    },
+    {
+      "name": "repair1_simple_fifo",
+      "spec": "Generate a small single-clock 4-entry FIFO module with 8-bit data. Inputs are clk, rst_n, wr_en, rd_en, and input [7:0] din. Outputs are reg [7:0] dout, full, and empty. On active-low reset the FIFO should be empty, not full, and dout should be 0. A write occurs on a rising clock edge when wr_en is 1 and full is 0. A read occurs on a rising clock edge when rd_en is 1 and empty is 0; dout should update to the oldest stored byte. If a valid read and valid write happen in the same cycle, both should occur and occupancy should stay the same.",
+      "max_repairs": 1,
+      "inject_failure": "corrupt_module_name"
+    },
+    {
+      "name": "repair1_pulse_synchronizer",
+      "spec": "Generate a pulse synchronizer module that transfers a one-cycle pulse from src_clk to dst_clk. Inputs are src_clk, src_rst_n, src_pulse, dst_clk, dst_rst_n. Output is dst_pulse. Use a toggle in the source clock domain and a two-flop synchronizer plus edge detect in the destination clock domain. dst_pulse should be high for one dst_clk cycle after the synchronized toggle changes. Resets are active-low.",
+      "max_repairs": 1,
+      "inject_failure": "corrupt_module_name"
+    }
+  ],
+  "results": [
+    {
+      "task": {
+        "name": "repair1_mux4",
+        "spec": "Generate a purely combinational 4-to-1 mux module with inputs [3:0] d, input [1:0] sel, and output y. y should equal d[sel].",
+        "max_repairs": 1,
+        "inject_failure": "corrupt_module_name"
+      },
+      "returncode": 0,
+      "run_report": "results/runs/20260607T094850Z_repair1_mux4.json",
+      "stdout_tail": "  \"simulation\": {\n    \"passed\": true,\n    \"stage\": \"run\",\n    \"compile_ok\": true,\n    \"run_ok\": true,\n    \"rtl\": \"repair1_mux4.v\",\n    \"tb\": \"tb_repair1_mux4.v\",\n    \"error_summary\": \"\"\n  },\n  \"synthesis\": {\n    \"passed\": true,\n    \"top\": \"repair1_mux4\",\n    \"rtl\": \"repair1_mux4.v\",\n    \"cells\": 3,\n    \"wires\": 5,\n    \"error_summary\": \"\"\n  }\n}\nreport: results/runs/20260607T094850Z_repair1_mux4.json\nDONE: generated design passed simulation and synthesis",
+      "stderr_tail": "",
+      "summary": {
+        "passed": true,
+        "status": "passed",
+        "attempts_used": 2,
+        "repair_used": true,
+        "input_tokens": 1589,
+        "output_tokens": 1078,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cells": 3,
+        "wires": 5,
+        "returncode": 0
+      }
+    },
+    {
+      "task": {
+        "name": "repair1_simple_fifo",
+        "spec": "Generate a small single-clock 4-entry FIFO module with 8-bit data. Inputs are clk, rst_n, wr_en, rd_en, and input [7:0] din. Outputs are reg [7:0] dout, full, and empty. On active-low reset the FIFO should be empty, not full, and dout should be 0. A write occurs on a rising clock edge when wr_en is 1 and full is 0. A read occurs on a rising clock edge when rd_en is 1 and empty is 0; dout should update to the oldest stored byte. If a valid read and valid write happen in the same cycle, both should occur and occupancy should stay the same.",
+        "max_repairs": 1,
+        "inject_failure": "corrupt_module_name"
+      },
+      "returncode": 0,
+      "run_report": "results/runs/20260607T094915Z_repair1_simple_fifo.json",
+      "stdout_tail": "  \"simulation\": {\n    \"passed\": true,\n    \"stage\": \"run\",\n    \"compile_ok\": true,\n    \"run_ok\": true,\n    \"rtl\": \"repair1_simple_fifo.v\",\n    \"tb\": \"tb_repair1_simple_fifo.v\",\n    \"error_summary\": \"\"\n  },\n  \"synthesis\": {\n    \"passed\": true,\n    \"top\": \"repair1_simple_fifo\",\n    \"rtl\": \"repair1_simple_fifo.v\",\n    \"cells\": 190,\n    \"wires\": 117,\n    \"error_summary\": \"\"\n  }\n}\nreport: results/runs/20260607T094915Z_repair1_simple_fifo.json\nDONE: generated design passed simulation and synthesis",
+      "stderr_tail": "",
+      "summary": {
+        "passed": true,
+        "status": "passed",
+        "attempts_used": 2,
+        "repair_used": true,
+        "input_tokens": 4441,
+        "output_tokens": 10705,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cells": 190,
+        "wires": 117,
+        "returncode": 0
+      }
+    },
+    {
+      "task": {
+        "name": "repair1_pulse_synchronizer",
+        "spec": "Generate a pulse synchronizer module that transfers a one-cycle pulse from src_clk to dst_clk. Inputs are src_clk, src_rst_n, src_pulse, dst_clk, dst_rst_n. Output is dst_pulse. Use a toggle in the source clock domain and a two-flop synchronizer plus edge detect in the destination clock domain. dst_pulse should be high for one dst_clk cycle after the synchronized toggle changes. Resets are active-low.",
+        "max_repairs": 1,
+        "inject_failure": "corrupt_module_name"
+      },
+      "returncode": 0,
+      "run_report": "results/runs/20260607T095232Z_repair1_pulse_synchronizer.json",
+      "stdout_tail": "  \"simulation\": {\n    \"passed\": true,\n    \"stage\": \"run\",\n    \"compile_ok\": true,\n    \"run_ok\": true,\n    \"rtl\": \"repair1_pulse_synchronizer.v\",\n    \"tb\": \"tb_repair1_pulse_synchronizer.v\",\n    \"error_summary\": \"\"\n  },\n  \"synthesis\": {\n    \"passed\": true,\n    \"top\": \"repair1_pulse_synchronizer\",\n    \"rtl\": \"repair1_pulse_synchronizer.v\",\n    \"cells\": 7,\n    \"wires\": 12,\n    \"error_summary\": \"\"\n  }\n}\nreport: results/runs/20260607T095232Z_repair1_pulse_synchronizer.json\nDONE: generated design passed simulation and synthesis",
+      "stderr_tail": "",
+      "summary": {
+        "passed": true,
+        "status": "passed",
+        "attempts_used": 2,
+        "repair_used": true,
+        "input_tokens": 4030,
+        "output_tokens": 8088,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cells": 7,
+        "wires": 12,
+        "returncode": 0
+      }
+    }
+  ],
+  "aggregate": {
+    "total": 3,
+    "passed": 3,
+    "failed": 0,
+    "pass_rate": 1.0,
+    "repaired": 3,
+    "attempted_repairs": 3,
+    "repair_rate_among_passed": 1.0,
+    "input_tokens": 10060,
+    "output_tokens": 19871,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cells_total": 200,
+    "cells_avg_passed": 66.66666666666667
+  },
+  "csv_report": "results/batches/20260607T094850Z_repair_pressure_one_repair_sonnet.csv"
+}

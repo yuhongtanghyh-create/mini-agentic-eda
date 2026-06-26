@@ -1,0 +1,47 @@
+{
+  "module_name": "short_shift_register4",
+  "spec": "Generate a synthesizable Verilog 4-bit shift register. Inputs: clk, active-low rst_n, en, sin. Output reg [3:0] q. When en=1, shift left and load sin into q[0]. Include a self-checking testbench.",
+  "model": "claude-sonnet-4-6",
+  "max_repairs": 1,
+  "failure_injection": "none",
+  "output_dir": "examples/short_shift_register4",
+  "started_at": "2026-06-07T13:39:41Z",
+  "completed_at": "2026-06-07T13:40:42Z",
+  "status": "passed",
+  "attempts": [
+    {
+      "attempt": 1,
+      "started_at": "2026-06-07T13:39:41Z",
+      "usage": {
+        "input_tokens": 481,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "output_tokens": 3246
+      },
+      "parse_error": null,
+      "injected_failure": null,
+      "files": {
+        "rtl": "examples/short_shift_register4/short_shift_register4.v",
+        "testbench": "examples/short_shift_register4/tb_short_shift_register4.v"
+      },
+      "simulation": {
+        "passed": true,
+        "stage": "run",
+        "compile_ok": true,
+        "run_ok": true,
+        "rtl": "short_shift_register4.v",
+        "tb": "tb_short_shift_register4.v",
+        "error_summary": ""
+      },
+      "synthesis": {
+        "passed": true,
+        "top": "short_shift_register4",
+        "rtl": "short_shift_register4.v",
+        "cells": 8,
+        "wires": 6,
+        "error_summary": ""
+      }
+    }
+  ],
+  "attempts_used": 1
+}

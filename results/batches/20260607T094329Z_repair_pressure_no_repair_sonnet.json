@@ -1,0 +1,119 @@
+{
+  "label": "repair_pressure_no_repair_sonnet",
+  "model": "claude-sonnet-4-6",
+  "started_at": "2026-06-07T09:43:29Z",
+  "completed_at": "2026-06-07T09:48:34Z",
+  "tasks": [
+    {
+      "name": "repair0_mux4",
+      "spec": "Generate a purely combinational 4-to-1 mux module with inputs [3:0] d, input [1:0] sel, and output y. y should equal d[sel].",
+      "max_repairs": 0,
+      "inject_failure": "corrupt_module_name"
+    },
+    {
+      "name": "repair0_simple_fifo",
+      "spec": "Generate a small single-clock 4-entry FIFO module with 8-bit data. Inputs are clk, rst_n, wr_en, rd_en, and input [7:0] din. Outputs are reg [7:0] dout, full, and empty. On active-low reset the FIFO should be empty, not full, and dout should be 0. A write occurs on a rising clock edge when wr_en is 1 and full is 0. A read occurs on a rising clock edge when rd_en is 1 and empty is 0; dout should update to the oldest stored byte. If a valid read and valid write happen in the same cycle, both should occur and occupancy should stay the same.",
+      "max_repairs": 0,
+      "inject_failure": "corrupt_module_name"
+    },
+    {
+      "name": "repair0_pulse_synchronizer",
+      "spec": "Generate a pulse synchronizer module that transfers a one-cycle pulse from src_clk to dst_clk. Inputs are src_clk, src_rst_n, src_pulse, dst_clk, dst_rst_n. Output is dst_pulse. Use a toggle in the source clock domain and a two-flop synchronizer plus edge detect in the destination clock domain. dst_pulse should be high for one dst_clk cycle after the synchronized toggle changes. Resets are active-low.",
+      "max_repairs": 0,
+      "inject_failure": "corrupt_module_name"
+    }
+  ],
+  "results": [
+    {
+      "task": {
+        "name": "repair0_mux4",
+        "spec": "Generate a purely combinational 4-to-1 mux module with inputs [3:0] d, input [1:0] sel, and output y. y should equal d[sel].",
+        "max_repairs": 0,
+        "inject_failure": "corrupt_module_name"
+      },
+      "returncode": 1,
+      "run_report": "results/runs/20260607T094329Z_repair0_mux4.json",
+      "stdout_tail": "Claude generation attempt 1/1 using claude-sonnet-4-6...\nusage: {\"input_tokens\": 403, \"cache_creation_input_tokens\": 0, \"cache_read_input_tokens\": 0, \"output_tokens\": 820}\ninjected failure: corrupt_module_name\nwrote examples/repair0_mux4/repair0_mux4.v\nwrote examples/repair0_mux4/tb_repair0_mux4.v\n{\n  \"example\": \"examples/repair0_mux4\",\n  \"simulation\": {\n    \"passed\": false,\n    \"stage\": \"compile\",\n    \"compile_ok\": false,\n    \"run_ok\": false,\n    \"rtl\": \"repair0_mux4.v\",\n    \"tb\": \"tb_repair0_mux4.v\",\n    \"error_summary\": \"tb_repair0_mux4.v:10: error: Unknown module type: repair0_mux4\"\n  },\n  \"synthesis\": null\n}\nreport: results/runs/20260607T094329Z_repair0_mux4.json",
+      "stderr_tail": "ERROR: generated design still failed after repair budget",
+      "summary": {
+        "passed": false,
+        "status": "failed_verification",
+        "attempts_used": 1,
+        "repair_used": false,
+        "input_tokens": 403,
+        "output_tokens": 820,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cells": null,
+        "wires": null,
+        "returncode": 1
+      }
+    },
+    {
+      "task": {
+        "name": "repair0_simple_fifo",
+        "spec": "Generate a small single-clock 4-entry FIFO module with 8-bit data. Inputs are clk, rst_n, wr_en, rd_en, and input [7:0] din. Outputs are reg [7:0] dout, full, and empty. On active-low reset the FIFO should be empty, not full, and dout should be 0. A write occurs on a rising clock edge when wr_en is 1 and full is 0. A read occurs on a rising clock edge when rd_en is 1 and empty is 0; dout should update to the oldest stored byte. If a valid read and valid write happen in the same cycle, both should occur and occupancy should stay the same.",
+        "max_repairs": 0,
+        "inject_failure": "corrupt_module_name"
+      },
+      "returncode": 1,
+      "run_report": "results/runs/20260607T094351Z_repair0_simple_fifo.json",
+      "stdout_tail": "Claude generation attempt 1/1 using claude-sonnet-4-6...\nusage: {\"input_tokens\": 508, \"cache_creation_input_tokens\": 0, \"cache_read_input_tokens\": 0, \"output_tokens\": 8784}\ninjected failure: corrupt_module_name\nwrote examples/repair0_simple_fifo/repair0_simple_fifo.v\nwrote examples/repair0_simple_fifo/tb_repair0_simple_fifo.v\n{\n  \"example\": \"examples/repair0_simple_fifo\",\n  \"simulation\": {\n    \"passed\": false,\n    \"stage\": \"compile\",\n    \"compile_ok\": false,\n    \"run_ok\": false,\n    \"rtl\": \"repair0_simple_fifo.v\",\n    \"tb\": \"tb_repair0_simple_fifo.v\",\n    \"error_summary\": \"tb_repair0_simple_fifo.v:12: error: Unknown module type: repair0_simple_fifo\"\n  },\n  \"synthesis\": null\n}\nreport: results/runs/20260607T094351Z_repair0_simple_fifo.json",
+      "stderr_tail": "ERROR: generated design still failed after repair budget",
+      "summary": {
+        "passed": false,
+        "status": "failed_verification",
+        "attempts_used": 1,
+        "repair_used": false,
+        "input_tokens": 508,
+        "output_tokens": 8784,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cells": null,
+        "wires": null,
+        "returncode": 1
+      }
+    },
+    {
+      "task": {
+        "name": "repair0_pulse_synchronizer",
+        "spec": "Generate a pulse synchronizer module that transfers a one-cycle pulse from src_clk to dst_clk. Inputs are src_clk, src_rst_n, src_pulse, dst_clk, dst_rst_n. Output is dst_pulse. Use a toggle in the source clock domain and a two-flop synchronizer plus edge detect in the destination clock domain. dst_pulse should be high for one dst_clk cycle after the synchronized toggle changes. Resets are active-low.",
+        "max_repairs": 0,
+        "inject_failure": "corrupt_module_name"
+      },
+      "returncode": 1,
+      "run_report": "results/runs/20260607T094632Z_repair0_pulse_synchronizer.json",
+      "stdout_tail": "Claude generation attempt 1/1 using claude-sonnet-4-6...\nusage: {\"input_tokens\": 458, \"cache_creation_input_tokens\": 0, \"cache_read_input_tokens\": 0, \"output_tokens\": 6601}\ninjected failure: corrupt_module_name\nwrote examples/repair0_pulse_synchronizer/repair0_pulse_synchronizer.v\nwrote examples/repair0_pulse_synchronizer/tb_repair0_pulse_synchronizer.v\n{\n  \"example\": \"examples/repair0_pulse_synchronizer\",\n  \"simulation\": {\n    \"passed\": false,\n    \"stage\": \"compile\",\n    \"compile_ok\": false,\n    \"run_ok\": false,\n    \"rtl\": \"repair0_pulse_synchronizer.v\",\n    \"tb\": \"tb_repair0_pulse_synchronizer.v\",\n    \"error_summary\": \"tb_repair0_pulse_synchronizer.v:23: error: Unknown module type: repair0_pulse_synchronizer\"\n  },\n  \"synthesis\": null\n}\nreport: results/runs/20260607T094632Z_repair0_pulse_synchronizer.json",
+      "stderr_tail": "ERROR: generated design still failed after repair budget",
+      "summary": {
+        "passed": false,
+        "status": "failed_verification",
+        "attempts_used": 1,
+        "repair_used": false,
+        "input_tokens": 458,
+        "output_tokens": 6601,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cells": null,
+        "wires": null,
+        "returncode": 1
+      }
+    }
+  ],
+  "aggregate": {
+    "total": 3,
+    "passed": 0,
+    "failed": 3,
+    "pass_rate": 0.0,
+    "repaired": 0,
+    "attempted_repairs": 0,
+    "repair_rate_among_passed": null,
+    "input_tokens": 1369,
+    "output_tokens": 16205,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cells_total": 0,
+    "cells_avg_passed": null
+  },
+  "csv_report": "results/batches/20260607T094329Z_repair_pressure_no_repair_sonnet.csv"
+}

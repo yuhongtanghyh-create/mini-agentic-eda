@@ -1,0 +1,47 @@
+{
+  "module_name": "sonnet_decoder2to4",
+  "spec": "Generate a purely combinational 2-to-4 decoder module with input [1:0] a, input en, and output [3:0] y. When en is 1, exactly y[a] should be 1 and the other bits should be 0. When en is 0, y should be 4'b0000.",
+  "model": "claude-sonnet-4-6",
+  "max_repairs": 1,
+  "failure_injection": "none",
+  "output_dir": "examples/sonnet_decoder2to4",
+  "started_at": "2026-06-07T07:44:20Z",
+  "completed_at": "2026-06-07T07:44:34Z",
+  "status": "passed",
+  "attempts": [
+    {
+      "attempt": 1,
+      "started_at": "2026-06-07T07:44:20Z",
+      "usage": {
+        "input_tokens": 728,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "output_tokens": 630
+      },
+      "parse_error": null,
+      "injected_failure": null,
+      "files": {
+        "rtl": "examples/sonnet_decoder2to4/sonnet_decoder2to4.v",
+        "testbench": "examples/sonnet_decoder2to4/tb_sonnet_decoder2to4.v"
+      },
+      "simulation": {
+        "passed": true,
+        "stage": "run",
+        "compile_ok": true,
+        "run_ok": true,
+        "rtl": "sonnet_decoder2to4.v",
+        "tb": "tb_sonnet_decoder2to4.v",
+        "error_summary": ""
+      },
+      "synthesis": {
+        "passed": true,
+        "top": "sonnet_decoder2to4",
+        "rtl": "sonnet_decoder2to4.v",
+        "cells": 8,
+        "wires": 7,
+        "error_summary": ""
+      }
+    }
+  ],
+  "attempts_used": 1
+}

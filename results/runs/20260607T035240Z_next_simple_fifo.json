@@ -1,0 +1,47 @@
+{
+  "module_name": "next_simple_fifo",
+  "spec": "Generate a small single-clock 4-entry FIFO module with 8-bit data. Inputs are clk, rst_n, wr_en, rd_en, and input [7:0] din. Outputs are reg [7:0] dout, full, and empty. On active-low reset the FIFO should be empty, not full, and dout should be 0. A write occurs on a rising clock edge when wr_en is 1 and full is 0. A read occurs on a rising clock edge when rd_en is 1 and empty is 0; dout should update to the oldest stored byte. If a valid read and valid write happen in the same cycle, both should occur and occupancy should stay the same.",
+  "model": "claude-opus-4-8",
+  "max_repairs": 2,
+  "failure_injection": "none",
+  "output_dir": "examples/next_simple_fifo",
+  "started_at": "2026-06-07T03:52:40Z",
+  "completed_at": "2026-06-07T03:55:23Z",
+  "status": "passed",
+  "attempts": [
+    {
+      "attempt": 1,
+      "started_at": "2026-06-07T03:52:40Z",
+      "usage": {
+        "input_tokens": 507,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "output_tokens": 8924
+      },
+      "parse_error": null,
+      "injected_failure": null,
+      "files": {
+        "rtl": "examples/next_simple_fifo/next_simple_fifo.v",
+        "testbench": "examples/next_simple_fifo/tb_next_simple_fifo.v"
+      },
+      "simulation": {
+        "passed": true,
+        "stage": "run",
+        "compile_ok": true,
+        "run_ok": true,
+        "rtl": "next_simple_fifo.v",
+        "tb": "tb_next_simple_fifo.v",
+        "error_summary": ""
+      },
+      "synthesis": {
+        "passed": true,
+        "top": "next_simple_fifo",
+        "rtl": "next_simple_fifo.v",
+        "cells": 189,
+        "wires": 116,
+        "error_summary": ""
+      }
+    }
+  ],
+  "attempts_used": 1
+}

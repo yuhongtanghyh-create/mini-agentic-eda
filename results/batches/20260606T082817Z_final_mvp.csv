@@ -1,0 +1,4 @@
+name,passed,status,attempts_used,repair_used,input_tokens,output_tokens,cache_creation_input_tokens,cache_read_input_tokens,cells,wires,run_report
+batch_mux2,True,passed,1,False,393,678,0,0,1,4,results/runs/20260606T082818Z_batch_mux2.json
+batch_parity4,True,passed,1,False,389,469,0,0,3,4,results/runs/20260606T082837Z_batch_parity4.json
+batch_repair_xnor,True,passed,2,True,1561,775,0,0,1,3,results/runs/20260606T082854Z_batch_repair_xnor.json

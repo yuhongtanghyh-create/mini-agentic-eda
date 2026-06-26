@@ -1,0 +1,20 @@
+[
+  {
+    "name": "batch_mux2",
+    "spec": "Generate a purely combinational 2-to-1 mux with inputs a, b, sel and output y. y should equal b when sel is 1, otherwise a.",
+    "max_repairs": 1,
+    "inject_failure": "none"
+  },
+  {
+    "name": "batch_parity4",
+    "spec": "Generate a purely combinational parity module with input [3:0] x and output y. y should be the XOR parity of all four bits.",
+    "max_repairs": 1,
+    "inject_failure": "none"
+  },
+  {
+    "name": "batch_repair_xnor",
+    "spec": "Generate a purely combinational two-input XNOR gate module with inputs a and b and output y.",
+    "max_repairs": 1,
+    "inject_failure": "corrupt_module_name"
+  }
+]

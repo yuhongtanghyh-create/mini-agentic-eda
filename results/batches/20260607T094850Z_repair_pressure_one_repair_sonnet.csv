@@ -1,0 +1,4 @@
+name,passed,status,attempts_used,repair_used,input_tokens,output_tokens,cache_creation_input_tokens,cache_read_input_tokens,cells,wires,run_report
+repair1_mux4,True,passed,2,True,1589,1078,0,0,3,5,results/runs/20260607T094850Z_repair1_mux4.json
+repair1_simple_fifo,True,passed,2,True,4441,10705,0,0,190,117,results/runs/20260607T094915Z_repair1_simple_fifo.json
+repair1_pulse_synchronizer,True,passed,2,True,4030,8088,0,0,7,12,results/runs/20260607T095232Z_repair1_pulse_synchronizer.json

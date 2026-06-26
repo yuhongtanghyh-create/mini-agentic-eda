@@ -1,0 +1,47 @@
+{
+  "module_name": "sonnet_priority_encoder4",
+  "spec": "Generate a purely combinational 4-input priority encoder module with input [3:0] req, output reg [1:0] idx, and output reg valid. req[3] has highest priority and req[0] has lowest priority. If any request bit is 1, valid should be 1 and idx should identify the highest-priority set bit. If req is 0, valid should be 0 and idx should be 0.",
+  "model": "claude-sonnet-4-6",
+  "max_repairs": 1,
+  "failure_injection": "none",
+  "output_dir": "examples/sonnet_priority_encoder4",
+  "started_at": "2026-06-07T07:44:35Z",
+  "completed_at": "2026-06-07T07:44:55Z",
+  "status": "passed",
+  "attempts": [
+    {
+      "attempt": 1,
+      "started_at": "2026-06-07T07:44:35Z",
+      "usage": {
+        "input_tokens": 748,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "output_tokens": 943
+      },
+      "parse_error": null,
+      "injected_failure": null,
+      "files": {
+        "rtl": "examples/sonnet_priority_encoder4/sonnet_priority_encoder4.v",
+        "testbench": "examples/sonnet_priority_encoder4/tb_sonnet_priority_encoder4.v"
+      },
+      "simulation": {
+        "passed": true,
+        "stage": "run",
+        "compile_ok": true,
+        "run_ok": true,
+        "rtl": "sonnet_priority_encoder4.v",
+        "tb": "tb_sonnet_priority_encoder4.v",
+        "error_summary": ""
+      },
+      "synthesis": {
+        "passed": true,
+        "top": "sonnet_priority_encoder4",
+        "rtl": "sonnet_priority_encoder4.v",
+        "cells": 6,
+        "wires": 6,
+        "error_summary": ""
+      }
+    }
+  ],
+  "attempts_used": 1
+}

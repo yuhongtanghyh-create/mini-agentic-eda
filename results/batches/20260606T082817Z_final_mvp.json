@@ -1,0 +1,119 @@
+{
+  "label": "final_mvp",
+  "model": "claude-opus-4-8",
+  "started_at": "2026-06-06T08:28:17Z",
+  "completed_at": "2026-06-06T08:29:18Z",
+  "tasks": [
+    {
+      "name": "batch_mux2",
+      "spec": "Generate a purely combinational 2-to-1 mux with inputs a, b, sel and output y. y should equal b when sel is 1, otherwise a.",
+      "max_repairs": 1,
+      "inject_failure": "none"
+    },
+    {
+      "name": "batch_parity4",
+      "spec": "Generate a purely combinational parity module with input [3:0] x and output y. y should be the XOR parity of all four bits.",
+      "max_repairs": 1,
+      "inject_failure": "none"
+    },
+    {
+      "name": "batch_repair_xnor",
+      "spec": "Generate a purely combinational two-input XNOR gate module with inputs a and b and output y.",
+      "max_repairs": 1,
+      "inject_failure": "corrupt_module_name"
+    }
+  ],
+  "results": [
+    {
+      "task": {
+        "name": "batch_mux2",
+        "spec": "Generate a purely combinational 2-to-1 mux with inputs a, b, sel and output y. y should equal b when sel is 1, otherwise a.",
+        "max_repairs": 1,
+        "inject_failure": "none"
+      },
+      "returncode": 0,
+      "run_report": "results/runs/20260606T082818Z_batch_mux2.json",
+      "stdout_tail": "  \"simulation\": {\n    \"passed\": true,\n    \"stage\": \"run\",\n    \"compile_ok\": true,\n    \"run_ok\": true,\n    \"rtl\": \"batch_mux2.v\",\n    \"tb\": \"tb_batch_mux2.v\",\n    \"error_summary\": \"\"\n  },\n  \"synthesis\": {\n    \"passed\": true,\n    \"top\": \"batch_mux2\",\n    \"rtl\": \"batch_mux2.v\",\n    \"cells\": 1,\n    \"wires\": 4,\n    \"error_summary\": \"\"\n  }\n}\nreport: results/runs/20260606T082818Z_batch_mux2.json\nDONE: generated design passed simulation and synthesis",
+      "stderr_tail": "",
+      "summary": {
+        "passed": true,
+        "status": "passed",
+        "attempts_used": 1,
+        "repair_used": false,
+        "input_tokens": 393,
+        "output_tokens": 678,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cells": 1,
+        "wires": 4,
+        "returncode": 0
+      }
+    },
+    {
+      "task": {
+        "name": "batch_parity4",
+        "spec": "Generate a purely combinational parity module with input [3:0] x and output y. y should be the XOR parity of all four bits.",
+        "max_repairs": 1,
+        "inject_failure": "none"
+      },
+      "returncode": 0,
+      "run_report": "results/runs/20260606T082837Z_batch_parity4.json",
+      "stdout_tail": "  \"simulation\": {\n    \"passed\": true,\n    \"stage\": \"run\",\n    \"compile_ok\": true,\n    \"run_ok\": true,\n    \"rtl\": \"batch_parity4.v\",\n    \"tb\": \"tb_batch_parity4.v\",\n    \"error_summary\": \"\"\n  },\n  \"synthesis\": {\n    \"passed\": true,\n    \"top\": \"batch_parity4\",\n    \"rtl\": \"batch_parity4.v\",\n    \"cells\": 3,\n    \"wires\": 4,\n    \"error_summary\": \"\"\n  }\n}\nreport: results/runs/20260606T082837Z_batch_parity4.json\nDONE: generated design passed simulation and synthesis",
+      "stderr_tail": "",
+      "summary": {
+        "passed": true,
+        "status": "passed",
+        "attempts_used": 1,
+        "repair_used": false,
+        "input_tokens": 389,
+        "output_tokens": 469,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cells": 3,
+        "wires": 4,
+        "returncode": 0
+      }
+    },
+    {
+      "task": {
+        "name": "batch_repair_xnor",
+        "spec": "Generate a purely combinational two-input XNOR gate module with inputs a and b and output y.",
+        "max_repairs": 1,
+        "inject_failure": "corrupt_module_name"
+      },
+      "returncode": 0,
+      "run_report": "results/runs/20260606T082854Z_batch_repair_xnor.json",
+      "stdout_tail": "  \"simulation\": {\n    \"passed\": true,\n    \"stage\": \"run\",\n    \"compile_ok\": true,\n    \"run_ok\": true,\n    \"rtl\": \"batch_repair_xnor.v\",\n    \"tb\": \"tb_batch_repair_xnor.v\",\n    \"error_summary\": \"\"\n  },\n  \"synthesis\": {\n    \"passed\": true,\n    \"top\": \"batch_repair_xnor\",\n    \"rtl\": \"batch_repair_xnor.v\",\n    \"cells\": 1,\n    \"wires\": 3,\n    \"error_summary\": \"\"\n  }\n}\nreport: results/runs/20260606T082854Z_batch_repair_xnor.json\nDONE: generated design passed simulation and synthesis",
+      "stderr_tail": "",
+      "summary": {
+        "passed": true,
+        "status": "passed",
+        "attempts_used": 2,
+        "repair_used": true,
+        "input_tokens": 1561,
+        "output_tokens": 775,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cells": 1,
+        "wires": 3,
+        "returncode": 0
+      }
+    }
+  ],
+  "aggregate": {
+    "total": 3,
+    "passed": 3,
+    "failed": 0,
+    "pass_rate": 1.0,
+    "repaired": 1,
+    "attempted_repairs": 1,
+    "repair_rate_among_passed": 0.3333333333333333,
+    "input_tokens": 2343,
+    "output_tokens": 1922,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cells_total": 5,
+    "cells_avg_passed": 1.6666666666666667
+  },
+  "csv_report": "results/batches/20260606T082817Z_final_mvp.csv"
+}

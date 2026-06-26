@@ -1,0 +1,8 @@
+name,passed,status,attempts_used,repair_used,input_tokens,output_tokens,cache_creation_input_tokens,cache_read_input_tokens,cells,wires,run_report
+sonnet_mux4,True,passed,1,False,695,598,0,0,3,5,results/runs/20260607T074406Z_sonnet_mux4.json
+sonnet_decoder2to4,True,passed,1,False,728,630,0,0,8,7,results/runs/20260607T074420Z_sonnet_decoder2to4.json
+sonnet_priority_encoder4,True,passed,1,False,748,943,0,0,6,6,results/runs/20260607T074435Z_sonnet_priority_encoder4.json
+sonnet_shift_register4,True,passed,1,False,735,3845,0,0,8,6,results/runs/20260607T074455Z_sonnet_shift_register4.json
+sonnet_simple_fifo,True,passed,1,False,800,8583,0,0,190,117,results/runs/20260607T074607Z_sonnet_simple_fifo.json
+sonnet_onehot_fsm,True,passed,1,False,769,2734,0,0,12,12,results/runs/20260607T074845Z_sonnet_onehot_fsm.json
+sonnet_pulse_synchronizer,True,passed,1,False,750,11254,0,0,6,11,results/runs/20260607T074937Z_sonnet_pulse_synchronizer.json

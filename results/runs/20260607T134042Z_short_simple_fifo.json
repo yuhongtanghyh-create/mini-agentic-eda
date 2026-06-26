@@ -1,0 +1,47 @@
+{
+  "module_name": "short_simple_fifo",
+  "spec": "Generate a synthesizable Verilog single-clock 4-entry 8-bit FIFO. Inputs: clk, active-low rst_n, wr_en, rd_en, [7:0] din. Outputs: [7:0] dout, full, empty. Include a self-checking testbench.",
+  "model": "claude-sonnet-4-6",
+  "max_repairs": 2,
+  "failure_injection": "none",
+  "output_dir": "examples/short_simple_fifo",
+  "started_at": "2026-06-07T13:40:42Z",
+  "completed_at": "2026-06-07T13:42:08Z",
+  "status": "passed",
+  "attempts": [
+    {
+      "attempt": 1,
+      "started_at": "2026-06-07T13:40:42Z",
+      "usage": {
+        "input_tokens": 482,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "output_tokens": 4593
+      },
+      "parse_error": null,
+      "injected_failure": null,
+      "files": {
+        "rtl": "examples/short_simple_fifo/short_simple_fifo.v",
+        "testbench": "examples/short_simple_fifo/tb_short_simple_fifo.v"
+      },
+      "simulation": {
+        "passed": true,
+        "stage": "run",
+        "compile_ok": true,
+        "run_ok": true,
+        "rtl": "short_simple_fifo.v",
+        "tb": "tb_short_simple_fifo.v",
+        "error_summary": ""
+      },
+      "synthesis": {
+        "passed": true,
+        "top": "short_simple_fifo",
+        "rtl": "short_simple_fifo.v",
+        "cells": 190,
+        "wires": 117,
+        "error_summary": ""
+      }
+    }
+  ],
+  "attempts_used": 1
+}

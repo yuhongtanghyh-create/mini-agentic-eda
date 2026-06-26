@@ -1,0 +1,47 @@
+{
+  "module_name": "next_pulse_synchronizer",
+  "spec": "Generate a pulse synchronizer module that transfers a one-cycle pulse from src_clk to dst_clk. Inputs are src_clk, src_rst_n, src_pulse, dst_clk, dst_rst_n. Output is dst_pulse. Use a toggle in the source clock domain and a two-flop synchronizer plus edge detect in the destination clock domain. dst_pulse should be high for one dst_clk cycle after the synchronized toggle changes. Resets are active-low.",
+  "model": "claude-opus-4-8",
+  "max_repairs": 2,
+  "failure_injection": "none",
+  "output_dir": "examples/next_pulse_synchronizer",
+  "started_at": "2026-06-07T03:55:51Z",
+  "completed_at": "2026-06-07T03:58:05Z",
+  "status": "passed",
+  "attempts": [
+    {
+      "attempt": 1,
+      "started_at": "2026-06-07T03:55:51Z",
+      "usage": {
+        "input_tokens": 457,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "output_tokens": 7303
+      },
+      "parse_error": null,
+      "injected_failure": null,
+      "files": {
+        "rtl": "examples/next_pulse_synchronizer/next_pulse_synchronizer.v",
+        "testbench": "examples/next_pulse_synchronizer/tb_next_pulse_synchronizer.v"
+      },
+      "simulation": {
+        "passed": true,
+        "stage": "run",
+        "compile_ok": true,
+        "run_ok": true,
+        "rtl": "next_pulse_synchronizer.v",
+        "tb": "tb_next_pulse_synchronizer.v",
+        "error_summary": ""
+      },
+      "synthesis": {
+        "passed": true,
+        "top": "next_pulse_synchronizer",
+        "rtl": "next_pulse_synchronizer.v",
+        "cells": 7,
+        "wires": 12,
+        "error_summary": ""
+      }
+    }
+  ],
+  "attempts_used": 1
+}

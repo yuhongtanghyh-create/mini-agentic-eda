@@ -1,0 +1,4 @@
+name,passed,status,attempts_used,repair_used,input_tokens,output_tokens,cache_creation_input_tokens,cache_read_input_tokens,cells,wires,run_report
+repair0_mux4,False,failed_verification,1,False,403,820,0,0,,,results/runs/20260607T094329Z_repair0_mux4.json
+repair0_simple_fifo,False,failed_verification,1,False,508,8784,0,0,,,results/runs/20260607T094351Z_repair0_simple_fifo.json
+repair0_pulse_synchronizer,False,failed_verification,1,False,458,6601,0,0,,,results/runs/20260607T094632Z_repair0_pulse_synchronizer.json

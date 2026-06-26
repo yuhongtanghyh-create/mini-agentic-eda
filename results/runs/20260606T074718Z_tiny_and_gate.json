@@ -1,0 +1,45 @@
+{
+  "module_name": "tiny_and_gate",
+  "spec": "Generate a purely combinational two-input AND gate module with inputs a and b and output y.",
+  "model": "claude-opus-4-8",
+  "max_repairs": 0,
+  "output_dir": "examples/tiny_and_gate",
+  "started_at": "2026-06-06T07:47:18Z",
+  "completed_at": "2026-06-06T07:47:30Z",
+  "status": "passed",
+  "attempts": [
+    {
+      "attempt": 1,
+      "started_at": "2026-06-06T07:47:18Z",
+      "usage": {
+        "input_tokens": 377,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "output_tokens": 466
+      },
+      "parse_error": null,
+      "files": {
+        "rtl": "examples/tiny_and_gate/tiny_and_gate.v",
+        "testbench": "examples/tiny_and_gate/tb_tiny_and_gate.v"
+      },
+      "simulation": {
+        "passed": true,
+        "stage": "run",
+        "compile_ok": true,
+        "run_ok": true,
+        "rtl": "tiny_and_gate.v",
+        "tb": "tb_tiny_and_gate.v",
+        "error_summary": ""
+      },
+      "synthesis": {
+        "passed": true,
+        "top": "tiny_and_gate",
+        "rtl": "tiny_and_gate.v",
+        "cells": 1,
+        "wires": 3,
+        "error_summary": ""
+      }
+    }
+  ],
+  "attempts_used": 1
+}

@@ -1,0 +1,73 @@
+{
+  "module_name": "repair_loop_demo",
+  "spec": "Generate a purely combinational two-input XOR gate module with inputs a and b and output y.",
+  "model": "claude-opus-4-8",
+  "max_repairs": 1,
+  "failure_injection": "corrupt_module_name",
+  "output_dir": "examples/repair_loop_demo",
+  "started_at": "2026-06-06T07:56:56Z",
+  "completed_at": "2026-06-06T07:57:19Z",
+  "status": "passed",
+  "attempts": [
+    {
+      "attempt": 1,
+      "started_at": "2026-06-06T07:56:56Z",
+      "usage": {
+        "input_tokens": 377,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "output_tokens": 477
+      },
+      "parse_error": null,
+      "injected_failure": "corrupt_module_name",
+      "files": {
+        "rtl": "examples/repair_loop_demo/repair_loop_demo.v",
+        "testbench": "examples/repair_loop_demo/tb_repair_loop_demo.v"
+      },
+      "simulation": {
+        "passed": false,
+        "stage": "compile",
+        "compile_ok": false,
+        "run_ok": false,
+        "rtl": "repair_loop_demo.v",
+        "tb": "tb_repair_loop_demo.v",
+        "error_summary": "tb_repair_loop_demo.v:7: error: Unknown module type: repair_loop_demo"
+      },
+      "synthesis": null
+    },
+    {
+      "attempt": 2,
+      "started_at": "2026-06-06T07:57:09Z",
+      "usage": {
+        "input_tokens": 1149,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "output_tokens": 362
+      },
+      "parse_error": null,
+      "injected_failure": null,
+      "files": {
+        "rtl": "examples/repair_loop_demo/repair_loop_demo.v",
+        "testbench": "examples/repair_loop_demo/tb_repair_loop_demo.v"
+      },
+      "simulation": {
+        "passed": true,
+        "stage": "run",
+        "compile_ok": true,
+        "run_ok": true,
+        "rtl": "repair_loop_demo.v",
+        "tb": "tb_repair_loop_demo.v",
+        "error_summary": ""
+      },
+      "synthesis": {
+        "passed": true,
+        "top": "repair_loop_demo",
+        "rtl": "repair_loop_demo.v",
+        "cells": 1,
+        "wires": 3,
+        "error_summary": ""
+      }
+    }
+  ],
+  "attempts_used": 2
+}

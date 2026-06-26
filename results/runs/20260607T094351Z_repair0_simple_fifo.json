@@ -1,0 +1,40 @@
+{
+  "module_name": "repair0_simple_fifo",
+  "spec": "Generate a small single-clock 4-entry FIFO module with 8-bit data. Inputs are clk, rst_n, wr_en, rd_en, and input [7:0] din. Outputs are reg [7:0] dout, full, and empty. On active-low reset the FIFO should be empty, not full, and dout should be 0. A write occurs on a rising clock edge when wr_en is 1 and full is 0. A read occurs on a rising clock edge when rd_en is 1 and empty is 0; dout should update to the oldest stored byte. If a valid read and valid write happen in the same cycle, both should occur and occupancy should stay the same.",
+  "model": "claude-sonnet-4-6",
+  "max_repairs": 0,
+  "failure_injection": "corrupt_module_name",
+  "output_dir": "examples/repair0_simple_fifo",
+  "started_at": "2026-06-07T09:43:51Z",
+  "completed_at": "2026-06-07T09:46:32Z",
+  "status": "failed_verification",
+  "attempts": [
+    {
+      "attempt": 1,
+      "started_at": "2026-06-07T09:43:51Z",
+      "usage": {
+        "input_tokens": 508,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "output_tokens": 8784
+      },
+      "parse_error": null,
+      "injected_failure": "corrupt_module_name",
+      "files": {
+        "rtl": "examples/repair0_simple_fifo/repair0_simple_fifo.v",
+        "testbench": "examples/repair0_simple_fifo/tb_repair0_simple_fifo.v"
+      },
+      "simulation": {
+        "passed": false,
+        "stage": "compile",
+        "compile_ok": false,
+        "run_ok": false,
+        "rtl": "repair0_simple_fifo.v",
+        "tb": "tb_repair0_simple_fifo.v",
+        "error_summary": "tb_repair0_simple_fifo.v:12: error: Unknown module type: repair0_simple_fifo"
+      },
+      "synthesis": null
+    }
+  ],
+  "attempts_used": 1
+}

@@ -1,0 +1,47 @@
+{
+  "module_name": "next_shift_register4",
+  "spec": "Generate a 4-bit serial-in parallel-out shift register module with inputs clk, rst_n, en, sin and output reg [3:0] q. On active-low reset, q should become 0. On each rising clock edge when en is 1, shift left by one bit and load sin into q[0]. When en is 0, q should hold its value.",
+  "model": "claude-opus-4-8",
+  "max_repairs": 1,
+  "failure_injection": "none",
+  "output_dir": "examples/next_shift_register4",
+  "started_at": "2026-06-07T03:52:06Z",
+  "completed_at": "2026-06-07T03:52:40Z",
+  "status": "passed",
+  "attempts": [
+    {
+      "attempt": 1,
+      "started_at": "2026-06-07T03:52:06Z",
+      "usage": {
+        "input_tokens": 442,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "output_tokens": 1313
+      },
+      "parse_error": null,
+      "injected_failure": null,
+      "files": {
+        "rtl": "examples/next_shift_register4/next_shift_register4.v",
+        "testbench": "examples/next_shift_register4/tb_next_shift_register4.v"
+      },
+      "simulation": {
+        "passed": true,
+        "stage": "run",
+        "compile_ok": true,
+        "run_ok": true,
+        "rtl": "next_shift_register4.v",
+        "tb": "tb_next_shift_register4.v",
+        "error_summary": ""
+      },
+      "synthesis": {
+        "passed": true,
+        "top": "next_shift_register4",
+        "rtl": "next_shift_register4.v",
+        "cells": 8,
+        "wires": 6,
+        "error_summary": ""
+      }
+    }
+  ],
+  "attempts_used": 1
+}

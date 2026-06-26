@@ -1,0 +1,8 @@
+name,passed,status,attempts_used,repair_used,input_tokens,output_tokens,cache_creation_input_tokens,cache_read_input_tokens,cells,wires,run_report
+next_mux4,True,passed,1,False,402,545,0,0,3,5,results/runs/20260607T035114Z_next_mux4.json
+next_decoder2to4,True,passed,1,False,435,744,0,0,8,7,results/runs/20260607T035128Z_next_decoder2to4.json
+next_priority_encoder4,True,passed,1,False,455,1050,0,0,6,6,results/runs/20260607T035144Z_next_priority_encoder4.json
+next_shift_register4,True,passed,1,False,442,1313,0,0,8,6,results/runs/20260607T035206Z_next_shift_register4.json
+next_simple_fifo,True,passed,1,False,507,8924,0,0,189,116,results/runs/20260607T035240Z_next_simple_fifo.json
+next_onehot_fsm,True,passed,1,False,476,1390,0,0,12,12,results/runs/20260607T035523Z_next_onehot_fsm.json
+next_pulse_synchronizer,True,passed,1,False,457,7303,0,0,7,12,results/runs/20260607T035551Z_next_pulse_synchronizer.json

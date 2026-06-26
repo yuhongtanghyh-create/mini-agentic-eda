@@ -1,0 +1,47 @@
+{
+  "module_name": "batch_parity4",
+  "spec": "Generate a purely combinational parity module with input [3:0] x and output y. y should be the XOR parity of all four bits.",
+  "model": "claude-opus-4-8",
+  "max_repairs": 1,
+  "failure_injection": "none",
+  "output_dir": "examples/batch_parity4",
+  "started_at": "2026-06-06T08:28:37Z",
+  "completed_at": "2026-06-06T08:28:53Z",
+  "status": "passed",
+  "attempts": [
+    {
+      "attempt": 1,
+      "started_at": "2026-06-06T08:28:37Z",
+      "usage": {
+        "input_tokens": 389,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "output_tokens": 469
+      },
+      "parse_error": null,
+      "injected_failure": null,
+      "files": {
+        "rtl": "examples/batch_parity4/batch_parity4.v",
+        "testbench": "examples/batch_parity4/tb_batch_parity4.v"
+      },
+      "simulation": {
+        "passed": true,
+        "stage": "run",
+        "compile_ok": true,
+        "run_ok": true,
+        "rtl": "batch_parity4.v",
+        "tb": "tb_batch_parity4.v",
+        "error_summary": ""
+      },
+      "synthesis": {
+        "passed": true,
+        "top": "batch_parity4",
+        "rtl": "batch_parity4.v",
+        "cells": 3,
+        "wires": 4,
+        "error_summary": ""
+      }
+    }
+  ],
+  "attempts_used": 1
+}

@@ -1,0 +1,73 @@
+{
+  "module_name": "repair1_mux4",
+  "spec": "Generate a purely combinational 4-to-1 mux module with inputs [3:0] d, input [1:0] sel, and output y. y should equal d[sel].",
+  "model": "claude-sonnet-4-6",
+  "max_repairs": 1,
+  "failure_injection": "corrupt_module_name",
+  "output_dir": "examples/repair1_mux4",
+  "started_at": "2026-06-07T09:48:50Z",
+  "completed_at": "2026-06-07T09:49:14Z",
+  "status": "passed",
+  "attempts": [
+    {
+      "attempt": 1,
+      "started_at": "2026-06-07T09:48:50Z",
+      "usage": {
+        "input_tokens": 403,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "output_tokens": 616
+      },
+      "parse_error": null,
+      "injected_failure": "corrupt_module_name",
+      "files": {
+        "rtl": "examples/repair1_mux4/repair1_mux4.v",
+        "testbench": "examples/repair1_mux4/tb_repair1_mux4.v"
+      },
+      "simulation": {
+        "passed": false,
+        "stage": "compile",
+        "compile_ok": false,
+        "run_ok": false,
+        "rtl": "repair1_mux4.v",
+        "tb": "tb_repair1_mux4.v",
+        "error_summary": "tb_repair1_mux4.v:10: error: Unknown module type: repair1_mux4"
+      },
+      "synthesis": null
+    },
+    {
+      "attempt": 2,
+      "started_at": "2026-06-07T09:49:04Z",
+      "usage": {
+        "input_tokens": 1186,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "output_tokens": 462
+      },
+      "parse_error": null,
+      "injected_failure": null,
+      "files": {
+        "rtl": "examples/repair1_mux4/repair1_mux4.v",
+        "testbench": "examples/repair1_mux4/tb_repair1_mux4.v"
+      },
+      "simulation": {
+        "passed": true,
+        "stage": "run",
+        "compile_ok": true,
+        "run_ok": true,
+        "rtl": "repair1_mux4.v",
+        "tb": "tb_repair1_mux4.v",
+        "error_summary": ""
+      },
+      "synthesis": {
+        "passed": true,
+        "top": "repair1_mux4",
+        "rtl": "repair1_mux4.v",
+        "cells": 3,
+        "wires": 5,
+        "error_summary": ""
+      }
+    }
+  ],
+  "attempts_used": 2
+}

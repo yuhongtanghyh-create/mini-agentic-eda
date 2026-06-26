@@ -1,0 +1,47 @@
+{
+  "module_name": "short_pulse_synchronizer",
+  "spec": "Generate a synthesizable Verilog pulse synchronizer from src_clk to dst_clk. Inputs: src_clk, src_rst_n, src_pulse, dst_clk, dst_rst_n. Output: dst_pulse. Use a toggle and two-flop synchronizer. Include a self-checking testbench.",
+  "model": "claude-sonnet-4-6",
+  "max_repairs": 2,
+  "failure_injection": "none",
+  "output_dir": "examples/short_pulse_synchronizer",
+  "started_at": "2026-06-07T13:43:06Z",
+  "completed_at": "2026-06-07T13:44:44Z",
+  "status": "passed",
+  "attempts": [
+    {
+      "attempt": 1,
+      "started_at": "2026-06-07T13:43:06Z",
+      "usage": {
+        "input_tokens": 486,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "output_tokens": 5347
+      },
+      "parse_error": null,
+      "injected_failure": null,
+      "files": {
+        "rtl": "examples/short_pulse_synchronizer/short_pulse_synchronizer.v",
+        "testbench": "examples/short_pulse_synchronizer/tb_short_pulse_synchronizer.v"
+      },
+      "simulation": {
+        "passed": true,
+        "stage": "run",
+        "compile_ok": true,
+        "run_ok": true,
+        "rtl": "short_pulse_synchronizer.v",
+        "tb": "tb_short_pulse_synchronizer.v",
+        "error_summary": ""
+      },
+      "synthesis": {
+        "passed": true,
+        "top": "short_pulse_synchronizer",
+        "rtl": "short_pulse_synchronizer.v",
+        "cells": 7,
+        "wires": 12,
+        "error_summary": ""
+      }
+    }
+  ],
+  "attempts_used": 1
+}

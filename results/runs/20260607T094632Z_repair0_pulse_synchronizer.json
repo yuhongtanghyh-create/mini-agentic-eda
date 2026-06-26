@@ -1,0 +1,40 @@
+{
+  "module_name": "repair0_pulse_synchronizer",
+  "spec": "Generate a pulse synchronizer module that transfers a one-cycle pulse from src_clk to dst_clk. Inputs are src_clk, src_rst_n, src_pulse, dst_clk, dst_rst_n. Output is dst_pulse. Use a toggle in the source clock domain and a two-flop synchronizer plus edge detect in the destination clock domain. dst_pulse should be high for one dst_clk cycle after the synchronized toggle changes. Resets are active-low.",
+  "model": "claude-sonnet-4-6",
+  "max_repairs": 0,
+  "failure_injection": "corrupt_module_name",
+  "output_dir": "examples/repair0_pulse_synchronizer",
+  "started_at": "2026-06-07T09:46:32Z",
+  "completed_at": "2026-06-07T09:48:34Z",
+  "status": "failed_verification",
+  "attempts": [
+    {
+      "attempt": 1,
+      "started_at": "2026-06-07T09:46:32Z",
+      "usage": {
+        "input_tokens": 458,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "output_tokens": 6601
+      },
+      "parse_error": null,
+      "injected_failure": "corrupt_module_name",
+      "files": {
+        "rtl": "examples/repair0_pulse_synchronizer/repair0_pulse_synchronizer.v",
+        "testbench": "examples/repair0_pulse_synchronizer/tb_repair0_pulse_synchronizer.v"
+      },
+      "simulation": {
+        "passed": false,
+        "stage": "compile",
+        "compile_ok": false,
+        "run_ok": false,
+        "rtl": "repair0_pulse_synchronizer.v",
+        "tb": "tb_repair0_pulse_synchronizer.v",
+        "error_summary": "tb_repair0_pulse_synchronizer.v:23: error: Unknown module type: repair0_pulse_synchronizer"
+      },
+      "synthesis": null
+    }
+  ],
+  "attempts_used": 1
+}

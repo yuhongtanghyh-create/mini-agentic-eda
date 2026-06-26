@@ -16,12 +16,15 @@ from pathlib import Path
 
 
 def _find_rtl(example_dir: Path) -> Path:
+    # 综合只需要 RTL，不需要 testbench；所以这里忽略所有 tb_ 开头的 Verilog 文件。
+    # 项目约定每个 example 目录正好有一个可综合 RTL，避免 Yosys top 选择变得模糊。
     rtl = [f for f in example_dir.glob("*.v") if not f.name.startswith("tb_")]
     if len(rtl) != 1:
         raise FileNotFoundError(f"{example_dir}: expected exactly one RTL file, got {rtl}")
     return rtl[0]
 
 
+# 从 Verilog 源码里提取第一个 module 名称，作为 Yosys synth -top 的顶层模块。
 _TOP_RE = re.compile(r"^\s*module\s+([A-Za-z_]\w*)", re.MULTILINE)
 
 
@@ -33,12 +36,15 @@ def _extract_top(rtl_path: Path) -> str:
     return m.group(1)
 
 
+# Yosys stat 输出里会包含 Number of cells / Number of wires。
+# 这些是最粗粒度的综合规模指标，可用于 batch 报告统计。
 _CELLS_RE = re.compile(r"Number of cells:\s+(\d+)")
 _WIRES_RE = re.compile(r"Number of wires:\s+(\d+)")
 
 
 def _extract_stats(stdout: str) -> dict:
     """Return the LAST stat block (the post-synth one). Yosys may print stats twice."""
+    # Yosys 可能在不同阶段打印多次 stat；最后一次通常才是 synth 后结果。
     cells = _CELLS_RE.findall(stdout)
     wires = _WIRES_RE.findall(stdout)
     return {
@@ -49,11 +55,13 @@ def _extract_stats(stdout: str) -> dict:
 
 def _summarize_synth_errors(stdout: str, stderr: str, max_lines: int = 5) -> str:
     """Yosys writes most errors to stdout, prefixed with 'ERROR:'."""
+    # Yosys 的报错不一定都在 stderr；很多 ERROR 会写到 stdout。
+    # 所以这里把 stdout/stderr 合并，再提取最关键的错误行给 repair prompt 使用。
     combined = (stdout + "\n" + stderr).splitlines()
     hits = [ln for ln in combined if ln.startswith("ERROR") or "syntax error" in ln.lower()]
     if hits:
         return "\n".join(hits[:max_lines]).strip()
-    # fall back: tail
+    # 如果没有明显 ERROR，就保留最后几行非空日志，方便人工或 agent 判断。
     tail = [ln for ln in combined if ln.strip()][-max_lines:]
     return "\n".join(tail).strip()
 
@@ -70,10 +78,13 @@ def run_synth(example_dir: str | Path, timeout: int = 60) -> dict:
         stdout:           full yosys stdout
         stderr:           full yosys stderr
     """
+    # run_synth 是 agent flow 的第二道自动验收关：仿真通过后，再确认 RTL 能被综合。
+    # 返回值同样是结构化 dict，便于写进 JSON report 或反馈给 Claude repair。
     example_dir = Path(example_dir).resolve()
     rtl = _find_rtl(example_dir)
     top = _extract_top(rtl)
 
+    # 默认先假设综合失败；只有 Yosys 无错误且成功提取到 cell count 时才标记 passed=True。
     result: dict = {
         "passed": False,
         "top": top,
@@ -85,6 +96,8 @@ def run_synth(example_dir: str | Path, timeout: int = 60) -> dict:
         "stderr": "",
     }
 
+    # Yosys 一次执行三个步骤：读取 Verilog、按 top 综合、打印统计信息。
+    # 这里不读 testbench，因为 testbench 不是可综合设计的一部分。
     cmd = [
         "yosys",
         "-p", f"read_verilog {rtl}; synth -top {top}; stat",
@@ -95,6 +108,7 @@ def run_synth(example_dir: str | Path, timeout: int = 60) -> dict:
 
     # yosys returncode is unreliable: it can be 0 even after printing ERROR:.
     # Detect failure by looking for ERROR: lines explicitly.
+    # 这也是 harness 的职责：不要只相信外部工具返回码，要把工具行为转换成更可靠的判断。
     combined = proc.stdout + "\n" + proc.stderr
     has_error = any(ln.startswith("ERROR") for ln in combined.splitlines())
 
@@ -121,6 +135,7 @@ if __name__ == "__main__":
         sys.exit(2)
 
     res = run_synth(sys.argv[1])
+    # 命令行模式只打印短报告；完整 Yosys 日志保留在 run_synth() 返回 dict 中。
     print(json.dumps({
         "passed": res["passed"],
         "top": res["top"],

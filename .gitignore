@@ -13,9 +13,14 @@ __pycache__/
 *.pyc
 .venv/
 venv/
+.env
+.env.*
 
 # results / logs (we'll commit curated reports separately)
 results/raw/
+!results/runs/*.json
+!results/batches/*.json
+!configs/*.json
 
 # editor
 .vscode/

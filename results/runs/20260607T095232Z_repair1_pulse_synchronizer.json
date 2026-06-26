@@ -1,0 +1,73 @@
+{
+  "module_name": "repair1_pulse_synchronizer",
+  "spec": "Generate a pulse synchronizer module that transfers a one-cycle pulse from src_clk to dst_clk. Inputs are src_clk, src_rst_n, src_pulse, dst_clk, dst_rst_n. Output is dst_pulse. Use a toggle in the source clock domain and a two-flop synchronizer plus edge detect in the destination clock domain. dst_pulse should be high for one dst_clk cycle after the synchronized toggle changes. Resets are active-low.",
+  "model": "claude-sonnet-4-6",
+  "max_repairs": 1,
+  "failure_injection": "corrupt_module_name",
+  "output_dir": "examples/repair1_pulse_synchronizer",
+  "started_at": "2026-06-07T09:52:32Z",
+  "completed_at": "2026-06-07T09:55:05Z",
+  "status": "passed",
+  "attempts": [
+    {
+      "attempt": 1,
+      "started_at": "2026-06-07T09:52:32Z",
+      "usage": {
+        "input_tokens": 458,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "output_tokens": 6240
+      },
+      "parse_error": null,
+      "injected_failure": "corrupt_module_name",
+      "files": {
+        "rtl": "examples/repair1_pulse_synchronizer/repair1_pulse_synchronizer.v",
+        "testbench": "examples/repair1_pulse_synchronizer/tb_repair1_pulse_synchronizer.v"
+      },
+      "simulation": {
+        "passed": false,
+        "stage": "compile",
+        "compile_ok": false,
+        "run_ok": false,
+        "rtl": "repair1_pulse_synchronizer.v",
+        "tb": "tb_repair1_pulse_synchronizer.v",
+        "error_summary": "tb_repair1_pulse_synchronizer.v:20: error: Unknown module type: repair1_pulse_synchronizer"
+      },
+      "synthesis": null
+    },
+    {
+      "attempt": 2,
+      "started_at": "2026-06-07T09:54:30Z",
+      "usage": {
+        "input_tokens": 3572,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "output_tokens": 1848
+      },
+      "parse_error": null,
+      "injected_failure": null,
+      "files": {
+        "rtl": "examples/repair1_pulse_synchronizer/repair1_pulse_synchronizer.v",
+        "testbench": "examples/repair1_pulse_synchronizer/tb_repair1_pulse_synchronizer.v"
+      },
+      "simulation": {
+        "passed": true,
+        "stage": "run",
+        "compile_ok": true,
+        "run_ok": true,
+        "rtl": "repair1_pulse_synchronizer.v",
+        "tb": "tb_repair1_pulse_synchronizer.v",
+        "error_summary": ""
+      },
+      "synthesis": {
+        "passed": true,
+        "top": "repair1_pulse_synchronizer",
+        "rtl": "repair1_pulse_synchronizer.v",
+        "cells": 7,
+        "wires": 12,
+        "error_summary": ""
+      }
+    }
+  ],
+  "attempts_used": 2
+}
