@@ -196,3 +196,7 @@ The current Windows checkout passes these local smoke tests after enabling OSS C
 - Add more natural repair benchmarks such as reset polarity, port direction, and functional mismatch errors.
 - Add formal checks with open-source tools such as SymbiYosys for selected modules.
 - Compare prompt styles and model choices on harder RTL tasks.
+
+## License
+
+MIT License. See `LICENSE` for details.
